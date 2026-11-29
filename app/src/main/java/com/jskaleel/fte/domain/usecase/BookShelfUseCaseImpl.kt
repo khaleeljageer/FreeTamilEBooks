@@ -1,5 +1,6 @@
 package com.jskaleel.fte.domain.usecase
 
+import android.util.Log
 import com.jskaleel.epub.reader.EBookReaderRepository
 import com.jskaleel.epub.utils.IResult
 import com.jskaleel.fte.core.model.ResultState
@@ -98,6 +99,9 @@ class BookShelfUseCaseImpl @Inject constructor(
     }
 
     override fun startDownload(bookId: String, title: String, url: String) {
+        Log.d("Khaleel", "BookId    : $bookId")
+        Log.d("Khaleel", "Title     : $title")
+        Log.d("Khaleel", "URL       : $url")
         downloadRepository.startDownload(
             bookId = bookId,
             title = title,

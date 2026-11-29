@@ -2,6 +2,7 @@ package com.jskaleel.fte.data.repository
 
 import android.app.NotificationManager
 import android.content.Context
+import android.util.Log
 import androidx.core.app.NotificationCompat
 import com.jskaleel.epub.reader.EBookReaderRepository
 import com.jskaleel.epub.utils.IResult
@@ -44,19 +45,25 @@ class DownloadRepositoryImpl @Inject constructor(
                 coroutineScope = this
             ).collect { result ->
                 when (result) {
-                    is DownloadResult.Queued -> emitStatus(DownloadResult.Queued(bookId))
+                    is DownloadResult.Queued -> {
+                        Log.d("Khaleel", "bookId: $bookId DownloadResult.Queued")
+                        emitStatus(DownloadResult.Queued(bookId))
+                    }
                     is DownloadResult.Progress -> {
+                        Log.d("Khaleel", "bookId: $bookId DownloadResult.Progress")
                         val percent = result.percent
                         emitStatus(DownloadResult.Progress(bookId, percent))
                     }
 
                     is DownloadResult.Success -> {
+                        Log.d("Khaleel", "bookId: $bookId DownloadResult.Success")
                         showDownloadSuccessNotification(result.id, result.title)
                         val file = File(context.getDownloadDir(), "$bookId.$format")
                         emitStatus(DownloadResult.Success(bookId, file, title))
                     }
 
                     is DownloadResult.Error -> {
+                        Log.d("Khaleel", "bookId: $bookId DownloadResult.Error ---- ${result.message}")
                         emitStatus(DownloadResult.Error(bookId, result.message))
                     }
                 }

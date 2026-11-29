@@ -525,10 +525,7 @@ abstract class VisualReaderFragment : BaseReaderFragment() {
                 alert.dismiss()
                 mode?.finish()
                 (activity.getSystemService(Context.INPUT_METHOD_SERVICE) as InputMethodManager)
-                    .hideSoftInputFromWindow(
-                        note.applicationWindowToken,
-                        InputMethodManager.HIDE_NOT_ALWAYS
-                    )
+                    .hideSoftInputFromWindow(note.applicationWindowToken, 0)
             }
 
             with(view) {
