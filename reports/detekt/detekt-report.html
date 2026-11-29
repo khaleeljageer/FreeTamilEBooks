@@ -157,7 +157,7 @@
 
 <div>
   <ul>
-    <li>214 number of properties</li>
+    <li>213 number of properties</li>
     <li>253 number of functions</li>
     <li>132 number of classes</li>
     <li>28 number of packages</li>
@@ -170,132 +170,25 @@
 
 <div>
   <ul>
-    <li>5,878 lines of code (loc)</li>
-    <li>5,263 source lines of code (sloc)</li>
-    <li>3,313 logical lines of code (lloc)</li>
-    <li>10 comment lines of code (cloc)</li>
+    <li>5,857 lines of code (loc)</li>
+    <li>5,249 source lines of code (sloc)</li>
+    <li>3,301 logical lines of code (lloc)</li>
+    <li>4 comment lines of code (cloc)</li>
     <li>460 cyclomatic complexity (mcc)</li>
     <li>249 cognitive complexity</li>
-    <li>8 number of total code smells</li>
+    <li>0 number of total code smells</li>
     <li>0% comment source ratio</li>
-    <li>138 mcc per 1,000 lloc</li>
-    <li>2 code smells per 1,000 lloc</li>
+    <li>139 mcc per 1,000 lloc</li>
+    <li>0 code smells per 1,000 lloc</li>
   </ul>
 </div>
 
 
 <h2>Findings</h2>
-<div>Total: 8
-  <h3>formatting: 7</h3>
-  <details id="ArgumentListWrapping" open="open">
-    <summary class="rule-container"><span class="rule">ArgumentListWrapping: 5 </span><span class="description">Reports incorrect argument list wrapping</span></summary>
-<a href="https://detekt.dev/docs/rules/formatting#argumentlistwrapping">Documentation</a>
-    <ul>
-      <li><span class="location">/home/asuran/Projects/android-projects/FreeTamilEBooks/app/src/main/java/com/jskaleel/fte/core/downloader/FileDownloader.kt:57:35</span><span class="message">Argument should be on a separate line (unless all arguments can fit a single line)</span>
-        <pre><code><span class="lineno">  54 </span>            if (!response.isSuccessful) {
-<span class="lineno">  55 </span>                val errorBody = response.body?.string().orEmpty()
-<span class="lineno">  56 </span>                Log.e(
-<span class="lineno">  57 </span>                    &quot;Downloader&quot;, <span class="error">&quot;</span>&quot;&quot;
-<span class="lineno">  58 </span>                    Code: ${response.code}
-<span class="lineno">  59 </span>                    Message: ${response.message}
-<span class="lineno">  60 </span>                    Headers: ${response.headers}
-</code></pre>
-      </li>
-      <li><span class="location">/home/asuran/Projects/android-projects/FreeTamilEBooks/app/src/main/java/com/jskaleel/fte/ui/screens/main/bookshelf/BookShelfViewModel.kt:127:43</span><span class="message">Argument should be on a separate line (unless all arguments can fit a single line)</span>
-        <pre><code><span class="lineno"> 124 </span>                            downloadProgress = 0
-<span class="lineno"> 125 </span>                        )
-<span class="lineno"> 126 </span>                    }
-<span class="lineno"> 127 </span>                    useCase.startDownload(<span class="error">b</span>ookId = book.id, title = book.title, url = &quot;https://raw.githubusercontent.com/tamilmarxist/MarxistTamilEbooks/master/books/cpim_constitution_tamil.epub&quot;)
-<span class="lineno"> 128 </span>                }
-<span class="lineno"> 129 </span>            }
-<span class="lineno"> 130 </span>
-</code></pre>
-      </li>
-      <li><span class="location">/home/asuran/Projects/android-projects/FreeTamilEBooks/app/src/main/java/com/jskaleel/fte/ui/screens/main/bookshelf/BookShelfViewModel.kt:127:61</span><span class="message">Argument should be on a separate line (unless all arguments can fit a single line)</span>
-        <pre><code><span class="lineno"> 124 </span>                            downloadProgress = 0
-<span class="lineno"> 125 </span>                        )
-<span class="lineno"> 126 </span>                    }
-<span class="lineno"> 127 </span>                    useCase.startDownload(bookId = book.id, <span class="error">t</span>itle = book.title, url = &quot;https://raw.githubusercontent.com/tamilmarxist/MarxistTamilEbooks/master/books/cpim_constitution_tamil.epub&quot;)
-<span class="lineno"> 128 </span>                }
-<span class="lineno"> 129 </span>            }
-<span class="lineno"> 130 </span>
-</code></pre>
-      </li>
-      <li><span class="location">/home/asuran/Projects/android-projects/FreeTamilEBooks/app/src/main/java/com/jskaleel/fte/ui/screens/main/bookshelf/BookShelfViewModel.kt:127:81</span><span class="message">Argument should be on a separate line (unless all arguments can fit a single line)</span>
-        <pre><code><span class="lineno"> 124 </span>                            downloadProgress = 0
-<span class="lineno"> 125 </span>                        )
-<span class="lineno"> 126 </span>                    }
-<span class="lineno"> 127 </span>                    useCase.startDownload(bookId = book.id, title = book.title, <span class="error">u</span>rl = &quot;https://raw.githubusercontent.com/tamilmarxist/MarxistTamilEbooks/master/books/cpim_constitution_tamil.epub&quot;)
-<span class="lineno"> 128 </span>                }
-<span class="lineno"> 129 </span>            }
-<span class="lineno"> 130 </span>
-</code></pre>
-      </li>
-      <li><span class="location">/home/asuran/Projects/android-projects/FreeTamilEBooks/app/src/main/java/com/jskaleel/fte/ui/screens/main/bookshelf/BookShelfViewModel.kt:127:196</span><span class="message">Missing newline before &quot;)&quot;</span>
-        <pre><code><span class="lineno"> 124 </span>                            downloadProgress = 0
-<span class="lineno"> 125 </span>                        )
-<span class="lineno"> 126 </span>                    }
-<span class="lineno"> 127 </span>                    useCase.startDownload(bookId = book.id, title = book.title, url = &quot;https://raw.githubusercontent.com/tamilmarxist/MarxistTamilEbooks/master/books/cpim_constitution_tamil.epub&quot;<span class="error">)</span>
-<span class="lineno"> 128 </span>                }
-<span class="lineno"> 129 </span>            }
-<span class="lineno"> 130 </span>
-</code></pre>
-      </li>
-    </ul>
-  </details>
-  <details id="MaximumLineLength" open="open">
-    <summary class="rule-container"><span class="rule">MaximumLineLength: 1 </span><span class="description">Reports lines with exceeded length</span></summary>
-<a href="https://detekt.dev/docs/rules/formatting#maximumlinelength">Documentation</a>
-    <ul>
-      <li><span class="location">/home/asuran/Projects/android-projects/FreeTamilEBooks/app/src/main/java/com/jskaleel/fte/ui/screens/main/bookshelf/BookShelfViewModel.kt:127:1</span><span class="message">Exceeded max line length (120)</span>
-        <pre><code><span class="lineno"> 124 </span>                            downloadProgress = 0
-<span class="lineno"> 125 </span>                        )
-<span class="lineno"> 126 </span>                    }
-<span class="lineno"> 127 </span><span class="error"> </span>                   useCase.startDownload(bookId = book.id, title = book.title, url = &quot;https://raw.githubusercontent.com/tamilmarxist/MarxistTamilEbooks/master/books/cpim_constitution_tamil.epub&quot;)
-<span class="lineno"> 128 </span>                }
-<span class="lineno"> 129 </span>            }
-<span class="lineno"> 130 </span>
-</code></pre>
-      </li>
-    </ul>
-  </details>
-  <details id="Wrapping" open="open">
-    <summary class="rule-container"><span class="rule">Wrapping: 1 </span><span class="description">Reports missing newlines (e.g. between parentheses of a multi-line function call</span></summary>
-<a href="https://detekt.dev/docs/rules/formatting#wrapping">Documentation</a>
-    <ul>
-      <li><span class="location">/home/asuran/Projects/android-projects/FreeTamilEBooks/app/src/main/java/com/jskaleel/fte/core/downloader/FileDownloader.kt:57:34</span><span class="message">Missing newline after &quot;,&quot;</span>
-        <pre><code><span class="lineno">  54 </span>            if (!response.isSuccessful) {
-<span class="lineno">  55 </span>                val errorBody = response.body?.string().orEmpty()
-<span class="lineno">  56 </span>                Log.e(
-<span class="lineno">  57 </span>                    &quot;Downloader&quot;,<span class="error"> </span>&quot;&quot;&quot;
-<span class="lineno">  58 </span>                    Code: ${response.code}
-<span class="lineno">  59 </span>                    Message: ${response.message}
-<span class="lineno">  60 </span>                    Headers: ${response.headers}
-</code></pre>
-      </li>
-    </ul>
-  </details>
-  <h3>style: 1</h3>
-  <details id="MaxLineLength" open="open">
-    <summary class="rule-container"><span class="rule">MaxLineLength: 1 </span><span class="description">Line detected, which is longer than the defined maximum line length in the code style.</span></summary>
-<a href="https://detekt.dev/docs/rules/style#maxlinelength">Documentation</a>
-    <ul>
-      <li><span class="location">/home/asuran/Projects/android-projects/FreeTamilEBooks/app/src/main/java/com/jskaleel/fte/ui/screens/main/bookshelf/BookShelfViewModel.kt:127:1</span><span class="message">Line detected, which is longer than the defined maximum line length in the code style.</span>
-        <pre><code><span class="lineno"> 124 </span>                            downloadProgress = 0
-<span class="lineno"> 125 </span>                        )
-<span class="lineno"> 126 </span>                    }
-<span class="lineno"> 127 </span><span class="error">                    useCase.startDownload(bookId = book.id, title = book.title, url = &quot;https://raw.githubusercontent.com/tamilmarxist/MarxistTamilEbooks/master/books/cpim_constitution_tamil.epub&quot;)</span>
-<span class="lineno"> 128 </span>                }
-<span class="lineno"> 129 </span>            }
-<span class="lineno"> 130 </span>
-</code></pre>
-      </li>
-    </ul>
-  </details>
-</div>
+<div>Total: 0</div>
 
 
-generated with <a href="https://detekt.dev/">detekt version 1.23.8</a> on 2026-11-29 02:11:31 UTC.
+generated with <a href="https://detekt.dev/">detekt version 1.23.8</a> on 2026-11-29 03:43:26 UTC.
 
 </body>
 </html>

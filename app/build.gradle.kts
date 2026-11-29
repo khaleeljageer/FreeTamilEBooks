@@ -12,6 +12,7 @@ plugins {
 android {
     namespace = "com.jskaleel.fte"
     compileSdk = 37
+    compileSdkMinor = 1
 
     defaultConfig {
         applicationId = "com.jskaleel.fte"
@@ -127,7 +128,7 @@ dependencies {
     implementation(libs.lottie.compose)
 
     // EPUB Reader
-    implementation(project(":epub"))
+    implementation(project(":reader"))
 
     testImplementation(libs.junit)
     androidTestImplementation(libs.androidx.junit)
