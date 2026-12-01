@@ -18,8 +18,8 @@ android {
         applicationId = "com.jskaleel.fte"
         minSdk = 26
         targetSdk = 37
-        versionCode = 40
-        versionName = "9.0"
+        versionCode = 41
+        versionName = "10.0.0"
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
     }
