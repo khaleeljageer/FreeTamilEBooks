@@ -37,24 +37,6 @@
                 <category android:name="android.intent.category.LAUNCHER" />
             </intent-filter>
         </activity>
-
-        <activity
-            android:name="com.jskaleel.epub.reader.ReaderActivity"
-            android:theme="@style/ReaderTheme" />
-
-        <service
-            android:name="com.jskaleel.epub.reader.MediaService"
-            android:enabled="true"
-            android:exported="true"
-            android:foregroundServiceType="mediaPlayback"
-            tools:ignore="ExportedService">
-
-            <intent-filter>
-                <action android:name="androidx.media3.session.MediaSessionService" />
-                <action android:name="androidx.media2.session.MediaSessionService" />
-                <action android:name="android.media.session.MediaSessionService" />
-            </intent-filter>
-        </service>
     </application>
 <!--FTE2025-->
 </manifest>

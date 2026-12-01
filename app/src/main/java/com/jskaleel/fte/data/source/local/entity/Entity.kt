@@ -29,5 +29,6 @@ data class DownloadedBookEntity(
     val image: String,
     val timestamp: Long,
     val lastRead: Long = 0L,
+    // Unused since the reader library opens books by file path; kept so the table needs no migration.
     val readerId: Long = 0L,
 )

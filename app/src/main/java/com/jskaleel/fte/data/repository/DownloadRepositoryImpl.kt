@@ -4,8 +4,6 @@ import android.app.NotificationManager
 import android.content.Context
 import android.util.Log
 import androidx.core.app.NotificationCompat
-import com.jskaleel.epub.reader.EBookReaderRepository
-import com.jskaleel.epub.utils.IResult
 import com.jskaleel.fte.core.downloader.FileDownloader
 import com.jskaleel.fte.core.getDownloadDir
 import com.jskaleel.fte.data.model.DownloadResult
@@ -27,7 +25,6 @@ class DownloadRepositoryImpl @Inject constructor(
     private val downloadDao: DownloadedBookDao,
     private val bookDao: BookDao,
     private val fileDownloader: FileDownloader,
-    private val eBookReaderRepository: EBookReaderRepository,
 ) : DownloadRepository {
 
     private val notificationManager: NotificationManager =
@@ -80,35 +77,27 @@ class DownloadRepositoryImpl @Inject constructor(
             }
             _downloadStatus.emit(status)
             if (status is DownloadResult.Success) {
-                parseEBook(file = status.file, bookId = status.id)
+                saveDownloadedBook(file = status.file, bookId = status.id)
             }
         }
     }
 
-    private fun parseEBook(file: File, bookId: String) {
+    // The reader library opens the EPUB straight from the file when the user taps the book, so there is
+    // nothing to import here; a broken file shows the reader's own error screen.
+    private fun saveDownloadedBook(file: File, bookId: String) {
         CoroutineScope(Dispatchers.IO).launch {
             val book = bookDao.getById(bookId)
-            val importResult = eBookReaderRepository.importBook(file)
-            when (importResult) {
-                is IResult.Success -> {
-                    downloadDao.insert(
-                        DownloadedBookEntity(
-                            bookId = book.id,
-                            filePath = file.path,
-                            title = book.title,
-                            author = book.author,
-                            category = book.category,
-                            image = book.image,
-                            timestamp = System.currentTimeMillis(),
-                            readerId = importResult.id,
-                        )
-                    )
-                }
-
-                is IResult.Failure -> {
-                    emitStatus(DownloadResult.Error(bookId, "புத்தகத்தை திறக்க முடியவில்லை."))
-                }
-            }
+            downloadDao.insert(
+                DownloadedBookEntity(
+                    bookId = book.id,
+                    filePath = file.path,
+                    title = book.title,
+                    author = book.author,
+                    category = book.category,
+                    image = book.image,
+                    timestamp = System.currentTimeMillis(),
+                )
+            )
         }
     }
 
@@ -139,12 +128,8 @@ class DownloadRepositoryImpl @Inject constructor(
         }
     }
 
-    override suspend fun getReaderId(bookId: String): Long {
-        return downloadDao.get(bookId)?.readerId ?: -1L
-    }
-
-    override suspend fun updateLastRead(bookId: Long) {
-        downloadDao.getBookByReaderId(bookId)?.let { book ->
+    override suspend fun updateLastRead(bookId: String) {
+        downloadDao.get(bookId)?.let { book ->
             downloadDao.upsert(
                 book.copy(lastRead = System.currentTimeMillis())
             )

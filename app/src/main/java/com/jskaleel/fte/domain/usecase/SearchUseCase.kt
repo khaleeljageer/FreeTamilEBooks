@@ -16,6 +16,7 @@ interface SearchUseCase {
     fun fetchBooksByCategory(category: String): Flow<List<Book>>
     fun startDownload(bookId: String, title: String, url: String)
     fun fetchDownloadedBooks(): Flow<List<String>>
-    suspend fun getReaderId(bookId: String): Long
-    suspend fun openBook(readerId: Long): ResultState<Long>
+
+    /** Returns the downloaded file's path to open in the reader. */
+    suspend fun openBook(bookId: String): ResultState<String>
 }

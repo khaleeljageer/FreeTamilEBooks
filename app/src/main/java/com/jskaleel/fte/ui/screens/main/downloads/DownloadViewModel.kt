@@ -63,36 +63,25 @@ class DownloadViewModel @Inject constructor(
                     showLoadingDialog = true
                 )
             }
-            val readerId = viewModelState.value.books.firstOrNull { it.id == bookId }?.readerId
-            if (readerId != null) {
-                useCase.openBook(readerId)
-                    .onSuccess {
-                        useCase.updateLastRead(readerId)
-                        viewModelState.update {
-                            it.copy(
-                                showLoadingDialog = false
-                            )
-                        }
-                        navigation = navigate(
-                            DownloadNavigationState.OpenBook(readerId)
+            useCase.openBook(bookId)
+                .onSuccess { filePath ->
+                    viewModelState.update {
+                        it.copy(
+                            showLoadingDialog = false
                         )
                     }
-                    .onError { _, message ->
-                        viewModelState.update {
-                            it.copy(
-                                error = message?.toErrorState() ?: ErrorState.none,
-                                showLoadingDialog = false
-                            )
-                        }
-                    }
-            } else {
-                viewModelState.update {
-                    it.copy(
-                        error = "புத்தகத்தை திறக்கமுடியவில்லை...".toErrorState(),
-                        showLoadingDialog = false
+                    navigation = navigate(
+                        DownloadNavigationState.OpenBook(bookId, filePath)
                     )
                 }
-            }
+                .onError { _, message ->
+                    viewModelState.update {
+                        it.copy(
+                            error = message?.toErrorState() ?: ErrorState.none,
+                            showLoadingDialog = false
+                        )
+                    }
+                }
         }
     }
 
@@ -164,7 +153,7 @@ sealed interface DownloadUiState {
 }
 
 sealed interface DownloadNavigationState {
-    data class OpenBook(val readerId: Long) : DownloadNavigationState
+    data class OpenBook(val bookId: String, val filePath: String) : DownloadNavigationState
 }
 
 sealed interface DownloadEvent {

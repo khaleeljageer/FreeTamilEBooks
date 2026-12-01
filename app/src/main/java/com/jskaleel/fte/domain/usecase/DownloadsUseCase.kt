@@ -7,6 +7,7 @@ import kotlinx.coroutines.flow.Flow
 interface DownloadsUseCase {
     fun observeDownloadedBooks(): Flow<List<Book>>
     suspend fun deleteBook(bookId: String)
-    suspend fun openBook(readerId: Long): ResultState<Long>
-    suspend fun updateLastRead(readerId: Long)
+
+    /** Returns the downloaded file's path to open in the reader. */
+    suspend fun openBook(bookId: String): ResultState<String>
 }

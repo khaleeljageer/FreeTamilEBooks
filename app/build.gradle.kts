@@ -128,7 +128,8 @@ dependencies {
     implementation(libs.lottie.compose)
 
     // EPUB Reader
-    implementation(project(":reader"))
+//    implementation(project(":reader"))
+    implementation(libs.reader)
 
     testImplementation(libs.junit)
     androidTestImplementation(libs.androidx.junit)

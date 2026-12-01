@@ -24,7 +24,7 @@ fun DownloadScreenRoute(
     viewModel.navigation.consume { state ->
         when (state) {
             is DownloadNavigationState.OpenBook -> {
-                context.launchReaderActivity(state.readerId)
+                context.launchReaderActivity(state.bookId, state.filePath)
             }
         }
     }

@@ -37,7 +37,7 @@ fun SearchScreenRoute(
     viewModel.navigation.consume {
         when (it) {
             is SearchNavigationState.OpenBook -> {
-                context.launchReaderActivity(it.readerId)
+                context.launchReaderActivity(it.bookId, it.filePath)
             }
         }
     }

@@ -1,8 +1,6 @@
 package com.jskaleel.fte.domain.usecase
 
 import android.util.Log
-import com.jskaleel.epub.reader.EBookReaderRepository
-import com.jskaleel.epub.utils.IResult
 import com.jskaleel.fte.core.model.ResultState
 import com.jskaleel.fte.core.model.toImage
 import com.jskaleel.fte.data.model.DownloadResult
@@ -15,12 +13,12 @@ import kotlinx.coroutines.flow.SharedFlow
 import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.withContext
+import java.io.File
 import javax.inject.Inject
 
 class BookShelfUseCaseImpl @Inject constructor(
     private val booksRepository: BooksRepository,
     private val downloadRepository: DownloadRepository,
-    private val eBookReaderRepository: EBookReaderRepository
 ) : BookShelfUseCase {
 
     override val downloadStatus: SharedFlow<DownloadResult>
@@ -37,7 +35,6 @@ class BookShelfUseCaseImpl @Inject constructor(
                     author = it.author,
                     image = it.image.toImage(),
                     category = it.category,
-                    readerId = it.readerId,
                 )
             }
         }
@@ -55,22 +52,15 @@ class BookShelfUseCaseImpl @Inject constructor(
         }
     }
 
-    override suspend fun getReaderId(bookId: String): Long {
-        return downloadRepository.getReaderId(bookId)
-    }
-
-    override suspend fun openBook(readerId: Long): ResultState<Long> {
-        val result = eBookReaderRepository.openBook(readerId)
-        return when (result) {
-            is IResult.Success -> {
-                withContext(Dispatchers.IO) {
-                    downloadRepository.updateLastRead(readerId)
-                }
-                ResultState.Success(result.id)
-            }
-
-            is IResult.Failure -> ResultState.Error(result.message)
+    override suspend fun openBook(bookId: String): ResultState<String> {
+        val filePath = downloadRepository.getBookById(bookId)
+        if (filePath.isEmpty() || !File(filePath).exists()) {
+            return ResultState.Error("புத்தகம் இல்லை அல்லது பதிவிறக்கப்படவில்லை.")
         }
+        withContext(Dispatchers.IO) {
+            downloadRepository.updateLastRead(bookId)
+        }
+        return ResultState.Success(filePath)
     }
 
     override suspend fun syncIfNeeded(): ResultState<Unit> {
@@ -92,7 +82,6 @@ class BookShelfUseCaseImpl @Inject constructor(
                     url = book.epub,
                     category = book.category,
                     downloaded = localInfo?.bookId == book.id,
-                    readerId = localInfo?.readerId ?: -1L,
                 )
             }
         }

@@ -24,7 +24,7 @@ fun BookShelfRoute(
     viewModel.navigation.consume {
         when (it) {
             is BookShelfNavigationState.OpenBook -> {
-                context.launchReaderActivity(it.readerId)
+                context.launchReaderActivity(it.bookId, it.filePath)
             }
         }
     }
