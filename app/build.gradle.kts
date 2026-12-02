@@ -18,7 +18,7 @@ android {
         applicationId = "com.jskaleel.fte"
         minSdk = 26
         targetSdk = 37
-        versionCode = 41
+        versionCode = 45
         versionName = "10.0.0"
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
@@ -26,7 +26,12 @@ android {
 
     buildTypes {
         release {
-            isMinifyEnabled = false
+            isMinifyEnabled = true
+            isShrinkResources = true
+            ndk {
+                // x86/x86_64 are emulator-only and ship ~88 MB of onnxruntime .so files.
+                abiFilters += listOf("arm64-v8a", "armeabi-v7a")
+            }
             proguardFiles(
                 getDefaultProguardFile("proguard-android-optimize.txt"),
                 "proguard-rules.pro"
