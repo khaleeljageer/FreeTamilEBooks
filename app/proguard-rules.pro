@@ -19,3 +19,15 @@
 # If you keep the line number information, uncomment this to
 # hide the original source file name.
 #-renamesourcefileattribute SourceFile
+
+# Gson: Retrofit response models are populated by reflection.
+-keep class com.jskaleel.fte.data.model.** { *; }
+-keepattributes Signature, *Annotation*, EnclosingMethod, InnerClasses
+
+# Keep line numbers for readable crash stack traces.
+-keepattributes SourceFile,LineNumberTable
+-renamesourcefileattribute SourceFile
+
+# The epub reader publishes without ONNX Runtime (natural Tamil voice is optional and detected
+# at runtime via Class.forName), so its references to ai.onnxruntime.* are expected to be absent.
+-dontwarn ai.onnxruntime.**

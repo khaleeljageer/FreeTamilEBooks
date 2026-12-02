@@ -1,5 +1,6 @@
 package com.jskaleel.fte
 
+import android.app.Application
 import android.app.NotificationChannel
 import android.app.NotificationManager
 import coil3.ImageLoader
@@ -11,11 +12,10 @@ import coil3.memory.MemoryCache
 import coil3.request.crossfade
 import com.downloader.PRDownloader
 import com.downloader.PRDownloaderConfig
-import com.jskaleel.epub.EpubApplication
 import dagger.hilt.android.HiltAndroidApp
 
 @HiltAndroidApp
-class FTEBooksApp : EpubApplication(), SingletonImageLoader.Factory {
+class FTEBooksApp : Application(), SingletonImageLoader.Factory {
     override fun onCreate() {
         super.onCreate()
         val config = PRDownloaderConfig.newBuilder()

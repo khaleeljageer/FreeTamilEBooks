@@ -3,8 +3,9 @@
 package com.jskaleel.fte.core
 
 import android.content.Context
-import android.content.Intent
-import com.jskaleel.epub.reader.ReaderActivityContract
+import com.jskaleel.epub.EpubReader
+import com.jskaleel.epub.EpubReaderConfig
+import com.jskaleel.epub.EpubSource
 import java.io.File
 import java.util.Calendar
 import java.util.Date
@@ -96,13 +97,16 @@ fun Context.getDownloadDir(): File {
     }
 }
 
-fun Context.launchReaderActivity(readerId: Long) {
-    val intent = ReaderActivityContract().createIntent(
+/**
+ * Opens a downloaded book in the reader library. Bookmarks, highlights, notes and the reading position are stored
+ * under [bookId], so they stay with the book even if the file is downloaded again.
+ */
+fun Context.launchReaderActivity(bookId: String, filePath: String) {
+    EpubReader.open(
         context = this,
-        input = ReaderActivityContract.Arguments(
-            bookId = readerId
+        config = EpubReaderConfig(
+            source = EpubSource.FromFile(filePath),
+            bookId = bookId,
         )
     )
-    intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
-    this.startActivity(intent)
 }

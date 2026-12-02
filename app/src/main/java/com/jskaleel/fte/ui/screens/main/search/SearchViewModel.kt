@@ -144,33 +144,23 @@ class SearchViewModel @Inject constructor(
                     showLoadingDialog = true
                 )
             }
-            val readerId = useCase.getReaderId(bookId)
-            if (readerId != -1L) {
-                useCase.openBook(readerId)
-                    .onSuccess {
-                        viewModelState.update {
-                            it.copy(
-                                showLoadingDialog = false
-                            )
-                        }
-                        navigation = navigate(SearchNavigationState.OpenBook(readerId))
+            useCase.openBook(bookId)
+                .onSuccess { filePath ->
+                    viewModelState.update {
+                        it.copy(
+                            showLoadingDialog = false
+                        )
                     }
-                    .onError { code, message ->
-                        viewModelState.update {
-                            it.copy(
-                                error = message?.toErrorState() ?: ErrorState.none,
-                                showLoadingDialog = false
-                            )
-                        }
-                    }
-            } else {
-                viewModelState.update {
-                    it.copy(
-                        error = "புத்தகம் இல்லை அல்லது பதிவிறக்கப்படவில்லை.".toErrorState(),
-                        showLoadingDialog = false
-                    )
+                    navigation = navigate(SearchNavigationState.OpenBook(bookId, filePath))
                 }
-            }
+                .onError { _, message ->
+                    viewModelState.update {
+                        it.copy(
+                            error = message?.toErrorState() ?: ErrorState.none,
+                            showLoadingDialog = false
+                        )
+                    }
+                }
         }
     }
 
@@ -408,7 +398,7 @@ sealed class ContentType {
 }
 
 sealed interface SearchNavigationState {
-    data class OpenBook(val readerId: Long) : SearchNavigationState
+    data class OpenBook(val bookId: String, val filePath: String) : SearchNavigationState
 }
 
 sealed interface SearchEvent {

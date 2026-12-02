@@ -1,7 +1,5 @@
 package com.jskaleel.fte.domain.usecase
 
-import com.jskaleel.epub.reader.EBookReaderRepository
-import com.jskaleel.epub.utils.IResult
 import com.jskaleel.fte.core.model.ResultState
 import com.jskaleel.fte.core.model.toImage
 import com.jskaleel.fte.data.repository.DownloadRepository
@@ -10,11 +8,11 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.withContext
+import java.io.File
 import javax.inject.Inject
 
 class DownloadsUseCaseImpl @Inject constructor(
     private val downloadRepository: DownloadRepository,
-    private val eBookReaderRepository: EBookReaderRepository
 ) : DownloadsUseCase {
 
     override fun observeDownloadedBooks(): Flow<List<Book>> {
@@ -28,7 +26,6 @@ class DownloadsUseCaseImpl @Inject constructor(
                     author = it.author,
                     image = it.image.toImage(),
                     category = it.category,
-                    readerId = it.readerId
                 )
             }
         }
@@ -38,21 +35,14 @@ class DownloadsUseCaseImpl @Inject constructor(
         downloadRepository.deleteBook(bookId)
     }
 
-    override suspend fun openBook(readerId: Long): ResultState<Long> {
-        val result = eBookReaderRepository.openBook(readerId)
-        return when (result) {
-            is IResult.Success -> {
-                withContext(Dispatchers.IO) {
-                    downloadRepository.updateLastRead(result.id)
-                }
-                ResultState.Success(result.id)
-            }
-
-            is IResult.Failure -> ResultState.Error(result.message)
+    override suspend fun openBook(bookId: String): ResultState<String> {
+        val filePath = downloadRepository.getBookById(bookId)
+        if (filePath.isEmpty() || !File(filePath).exists()) {
+            return ResultState.Error("புத்தகம் இல்லை அல்லது பதிவிறக்கப்படவில்லை.")
         }
-    }
-
-    override suspend fun updateLastRead(readerId: Long) {
-        downloadRepository.updateLastRead(readerId)
+        withContext(Dispatchers.IO) {
+            downloadRepository.updateLastRead(bookId)
+        }
+        return ResultState.Success(filePath)
     }
 }

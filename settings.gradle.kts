@@ -17,6 +17,7 @@ plugins {
 dependencyResolutionManagement {
     repositoriesMode.set(RepositoriesMode.FAIL_ON_PROJECT_REPOS)
     repositories {
+        mavenLocal()
         google()
         mavenCentral()
         maven { setUrl("https://jitpack.io") }
@@ -25,4 +26,4 @@ dependencyResolutionManagement {
 
 rootProject.name = "FTE Books"
 include(":app")
-include(":reader")
+//include(":reader")

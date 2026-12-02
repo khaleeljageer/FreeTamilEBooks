@@ -18,15 +18,20 @@ android {
         applicationId = "com.jskaleel.fte"
         minSdk = 26
         targetSdk = 37
-        versionCode = 40
-        versionName = "9.0"
+        versionCode = 45
+        versionName = "10.0.0"
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
     }
 
     buildTypes {
         release {
-            isMinifyEnabled = false
+            isMinifyEnabled = true
+            isShrinkResources = true
+            ndk {
+                // x86/x86_64 are emulator-only and ship ~88 MB of onnxruntime .so files.
+                abiFilters += listOf("arm64-v8a", "armeabi-v7a")
+            }
             proguardFiles(
                 getDefaultProguardFile("proguard-android-optimize.txt"),
                 "proguard-rules.pro"
@@ -128,7 +133,8 @@ dependencies {
     implementation(libs.lottie.compose)
 
     // EPUB Reader
-    implementation(project(":reader"))
+//    implementation(project(":reader"))
+    implementation(libs.reader)
 
     testImplementation(libs.junit)
     androidTestImplementation(libs.androidx.junit)
