@@ -14,6 +14,7 @@ A modern Android application for browsing, downloading, and reading free Tamil e
 - **EPUB Reader**: Built-in EPUB reader with advanced features
 - **Category Organization**: Books organized by different categories
 - **Download Management**: Track download progress with notifications
+- **Android Auto**: Listen to downloaded books in the car
 - **Beautiful UI**: Modern Material 3 design with Tamil font support
 
 ## 🏗️ Architecture
@@ -167,6 +168,20 @@ The project uses Detekt for static code analysis:
 - **Customization**: Font size, theme, and reading preferences
 - **TTS Support**: Text-to-speech functionality
 - **Bookmarks & Highlights**: Reading progress tracking
+
+### Android Auto
+- **Listening only**: Downloaded books are read aloud by the EPUB reader's media service; no reading or downloading in the car
+- **Browse**: Continue, Library and Categories tabs, plus search by title or author
+- **Shared position**: The phone and the car resume from the same sentence
+- **Code**: `com.jskaleel.fte.auto` supplies the books (`AutoCatalog`) and covers (`CoverProvider`)
+
+To try a debug build, open Android Auto settings on the phone, tap **Version** 10 times, then turn on
+**Developer settings → Unknown sources** and choose **Start head unit server**. With the *Android Auto Desktop Head
+Unit* installed from the SDK Manager:
+```bash
+adb forward tcp:5277 tcp:5277
+$ANDROID_HOME/extras/google/auto/desktop-head-unit
+```
 
 ## 🌍 Tamil Language Support
 
