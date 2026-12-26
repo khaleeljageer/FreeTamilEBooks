@@ -17,8 +17,8 @@ android {
         applicationId = "com.jskaleel.fte"
         minSdk = 26
         targetSdk = 37
-        versionCode = 46
-        versionName = "10.1.0"
+        versionCode = 47
+        versionName = "10.2.0"
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
     }
@@ -138,7 +138,6 @@ dependencies {
     testImplementation(libs.junit)
     androidTestImplementation(libs.androidx.junit)
     androidTestImplementation(libs.androidx.espresso.core)
-    androidTestImplementation(platform(libs.androidx.compose.bom))
     androidTestImplementation(libs.androidx.ui.test.junit4)
     // Connects to the reader's media service like a car does.
     androidTestImplementation(libs.androidx.media3.session)
