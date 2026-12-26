@@ -8,4 +8,24 @@
     <string name="project_intro">திட்டம் அறிமுகம்</string>
     <string name="title_recent_reads">சமீபத்தில் படித்தவை</string>
     <string name="title_books_category">நூல் வகைகள்</string>
+
+    <!-- Android Auto tabs and empty states. Keep them short. -->
+    <string name="auto_tab_continue">தொடர்ந்து கேட்க</string>
+    <string name="auto_tab_library">நூலகம்</string>
+    <string name="auto_tab_categories">வகைகள்</string>
+    <string name="auto_empty_no_books">தொலைபேசியில் நூல்கள் இல்லை</string>
+    <string name="auto_empty_no_books_hint">கேட்க, தொலைபேசியில் நூல்களைப் பதிவிறக்குங்கள்</string>
+    <string name="auto_empty_continue">தொடர இன்னும் நூல் இல்லை</string>
+    <string name="auto_empty_continue_hint">நூலகத்திலிருந்து ஒரு நூலைத் தேர்ந்தெடுக்கவும்</string>
+    <string name="auto_empty_categories">நூல் வகைகள் இல்லை</string>
+
+    <!-- Shown by the car when listening can't start. -->
+    <string name="auto_error_book_gone">இந்த நூல் தொலைபேசியில் இல்லை</string>
+    <string name="auto_error_book_not_opened">நூலைத் திறக்க முடியவில்லை</string>
+    <string name="auto_error_no_voice">இந்த நூலுக்கான குரல் இல்லை. தொலைபேசியில் அமைக்கவும்.</string>
+    <string name="auto_error_failed">இந்த நூலை ஒலியாக வாசிக்க முடியவில்லை</string>
+
+    <!-- The reader library's car and notification buttons; it ships them in English only. -->
+    <string name="epub_listen_back">30 வினாடிகள் பின்</string>
+    <string name="epub_listen_next_chapter">அடுத்த அத்தியாயம்</string>
 </resources>

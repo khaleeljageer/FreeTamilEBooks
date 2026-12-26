@@ -17,6 +17,7 @@
         </intent>
     </queries>
 
+    <!-- MissingMediaBrowserServiceIntentFilter: the browsable media service is in the reader library's manifest. -->
     <application
         android:name=".FTEBooksApp"
         android:allowBackup="true"
@@ -26,7 +27,8 @@
         android:label="@string/app_name"
         android:roundIcon="@mipmap/ic_launcher_round"
         android:supportsRtl="true"
-        android:theme="@style/Theme.FTEBooks">
+        android:theme="@style/Theme.FTEBooks"
+        tools:ignore="MissingMediaBrowserServiceIntentFilter">
         <activity
             android:name=".ui.screens.MainActivity"
             android:exported="true"
@@ -37,6 +39,32 @@
                 <category android:name="android.intent.category.LAUNCHER" />
             </intent-filter>
         </activity>
+
+        <!-- Android Auto: a media app, for listening to downloaded books. -->
+        <meta-data
+            android:name="com.google.android.gms.car.application"
+            android:resource="@xml/automotive_app_desc" />
+
+        <!-- "Play <book> on FTE Books" from the Assistant. Invisible; finishes at once. -->
+        <activity
+            android:name=".auto.PlayFromSearchActivity"
+            android:excludeFromRecents="true"
+            android:exported="true"
+            android:noHistory="true"
+            android:theme="@android:style/Theme.Translucent.NoTitleBar">
+            <intent-filter>
+                <action android:name="android.media.action.MEDIA_PLAY_FROM_SEARCH" />
+
+                <category android:name="android.intent.category.DEFAULT" />
+            </intent-filter>
+        </activity>
+
+        <!-- Covers for car screens. Not exported: the reader grants the car read access to each cover. -->
+        <provider
+            android:name=".auto.CoverProvider"
+            android:authorities="${applicationId}.carcovers"
+            android:exported="false"
+            android:grantUriPermissions="true" />
     </application>
 <!--FTE2025-->
 </manifest>
